@@ -1,0 +1,126 @@
+# .editorconfig
+root = true
+
+[*.cs]
+
+# ============================================================
+# 一、基础格式（按需保留或调整）
+# ============================================================
+indent_style = space
+indent_size = 4
+tab_width = 4
+end_of_line = lf
+insert_final_newline = true
+charset = utf-8
+
+# ============================================================
+# 二、命名样式定义
+# .editorconfig 的命名规则分三步：
+#   1. 定义 symbol（管哪些符号）
+#   2. 定义 style（长什么样）
+#   3. 定义 rule（严重级别 + 关联 symbol 和 style）
+# ============================================================
+
+# --- 样式：PascalCase，无前缀 ---
+dotnet_naming_style.pascal_case_style.capitalization = pascal_case
+
+# --- 样式：camelCase，无前缀 ---
+dotnet_naming_style.camel_case_style.capitalization = camel_case
+
+# --- 样式：camelCase，下划线前缀（私有字段用）---
+dotnet_naming_style.underscore_camel_case_style.capitalization = camel_case
+dotnet_naming_style.underscore_camel_case_style.required_prefix = _
+
+# --- 样式：PascalCase，I 前缀（接口用）---
+dotnet_naming_style.interface_style.capitalization = pascal_case
+dotnet_naming_style.interface_style.required_prefix = I
+
+# ============================================================
+# 三、符号分组（把“一类东西”打包，方便规则引用）
+# ============================================================
+
+# 类、结构体、枚举、委托 —— 统一按 PascalCase
+dotnet_naming_symbols.types.applicable_kinds = class, struct, enum, delegate
+dotnet_naming_symbols.types.applicable_accessibilities = *
+
+# 接口（单独分组，因为要加 I 前缀）
+dotnet_naming_symbols.interfaces.applicable_kinds = interface
+dotnet_naming_symbols.interfaces.applicable_accessibilities = *
+
+# 方法（包含普通方法、抽象方法、虚方法等；抽象方法在命名上与方法同属 PascalCase，无需单独分组）
+dotnet_naming_symbols.methods.applicable_kinds = method
+dotnet_naming_symbols.methods.applicable_accessibilities = *
+
+# 属性
+dotnet_naming_symbols.properties.applicable_kinds = property
+dotnet_naming_symbols.properties.applicable_accessibilities = *
+
+# 字段：拆成“私有字段”和“非私有字段”，因为两者风格不同
+dotnet_naming_symbols.private_fields.applicable_kinds = field
+dotnet_naming_symbols.private_fields.applicable_accessibilities = private
+
+dotnet_naming_symbols.non_private_fields.applicable_kinds = field
+dotnet_naming_symbols.non_private_fields.applicable_accessibilities = public, internal, protected, protected_internal, private_protected
+
+# 常量（const 字段）
+dotnet_naming_symbols.constants.applicable_kinds = field
+dotnet_naming_symbols.constants.required_modifiers = const
+dotnet_naming_symbols.constants.applicable_accessibilities = *
+
+# 局部变量（含方法内声明的变量、out 变量等）
+dotnet_naming_symbols.local_variables.applicable_kinds = local
+dotnet_naming_symbols.local_variables.applicable_accessibilities = *
+
+# 参数
+dotnet_naming_symbols.parameters.applicable_kinds = parameter
+dotnet_naming_symbols.parameters.applicable_accessibilities = *
+
+# ============================================================
+# 四、命名规则（严重级别 = warning / error / suggestion / none）
+# 建议先全部用 warning；稳定后再把团队最在意的几条改成 error。
+# ============================================================
+
+# 类、结构体、枚举、委托 → PascalCase（warning，可改为 error）
+dotnet_naming_rule.types_should_be_pascal_case.severity = warning
+dotnet_naming_rule.types_should_be_pascal_case.symbols = types
+dotnet_naming_rule.types_should_be_pascal_case.style = pascal_case_style
+
+# 接口 → I + PascalCase（error：这条几乎没有例外，建议直接卡死）
+dotnet_naming_rule.interfaces_should_begin_with_i.severity = error
+dotnet_naming_rule.interfaces_should_begin_with_i.symbols = interfaces
+dotnet_naming_rule.interfaces_should_begin_with_i.style = interface_style
+
+# 方法（含抽象方法）→ PascalCase（warning）
+dotnet_naming_rule.methods_should_be_pascal_case.severity = warning
+dotnet_naming_rule.methods_should_be_pascal_case.symbols = methods
+dotnet_naming_rule.methods_should_be_pascal_case.style = pascal_case_style
+
+# 属性 → PascalCase（warning）
+dotnet_naming_rule.properties_should_be_pascal_case.severity = warning
+dotnet_naming_rule.properties_should_be_pascal_case.symbols = properties
+dotnet_naming_rule.properties_should_be_pascal_case.style = pascal_case_style
+
+# 私有字段 → _camelCase（warning，最值得保留的一条）
+dotnet_naming_rule.private_fields_should_be_underscore_camel.severity = warning
+dotnet_naming_rule.private_fields_should_be_underscore_camel.symbols = private_fields
+dotnet_naming_rule.private_fields_should_be_underscore_camel.style = underscore_camel_case_style
+
+# 公共 / 非私有字段 → PascalCase（warning；游戏中 public 字段常用于 Inspector，但命名仍应规范）
+dotnet_naming_rule.non_private_fields_should_be_pascal_case.severity = warning
+dotnet_naming_rule.non_private_fields_should_be_pascal_case.symbols = non_private_fields
+dotnet_naming_rule.non_private_fields_should_be_pascal_case.style = pascal_case_style
+
+# 常量 → PascalCase（warning）
+dotnet_naming_rule.constants_should_be_pascal_case.severity = warning
+dotnet_naming_rule.constants_should_be_pascal_case.symbols = constants
+dotnet_naming_rule.constants_should_be_pascal_case.style = pascal_case_style
+
+# 局部变量 → camelCase（warning）
+dotnet_naming_rule.local_variables_should_be_camel_case.severity = warning
+dotnet_naming_rule.local_variables_should_be_camel_case.symbols = local_variables
+dotnet_naming_rule.local_variables_should_be_camel_case.style = camel_case_style
+
+# 参数 → camelCase（warning）
+dotnet_naming_rule.parameters_should_be_camel_case.severity = warning
+dotnet_naming_rule.parameters_should_be_camel_case.symbols = parameters
+dotnet_naming_rule.parameters_should_be_camel_case.style = camel_case_style

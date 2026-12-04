@@ -1,11 +1,11 @@
 {
-    "id": "yourname.yourmodname",
-    "name": "Your Mod Name",
+    "id": "caimao.DomesticSlugcat",
+    "name": "惬意猫崽",
     "version": "0.1.0",
-    "authors": "Your Name",
-    "description": "This is a Rain World mod template",
-    "requirements": [],
-    "requirements_names": [],
-    "tags": [],
+    "authors": "caimao",
+    "description": "把你的惬意合作伙伴变成猫崽。<LINE>模组功能：<LINE>1. 允许玩家把惬意合作伙伴变成猫崽<LINE>2. 允许玩家自定义惬意合作猫崽的ID<LINE>3. 允许玩家控制被观察的惬意合作猫崽<LINE><LINE>按键：<LINE>1. 按主键区的数字键行1、2、3、4可切换到对应玩家<LINE>2. 非开发者模式下按Q，消耗当前蛞蝓猫一格饱食度，随机生成一种食物。开发者模式下按Q，为所有蛞蝓猫补充一格饱食度。<LINE><LINE>其他：<LINE>1. 惬意猫崽会保留所有职业和颜色，唯一的变化是增加了AI<LINE>2. 本模组不支持联机",
+    "requirements": ["moreslugcats", "jollycoop"],
+    "requirements_names": ["更多蛞蝓猫拓展包", "惬意合作模式"],
+    "tags": ["Jolly Coop", "Slugcats", "Gameplay"],
     "checksum_override_version": false
 }
